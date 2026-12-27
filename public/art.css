@@ -1,0 +1,93 @@
+/* Haggle art: palette and motion for the pictures drawn by art.js.
+ *
+ * To move the app to this palette, styles.css :root could become (dark):
+ *   --bg: var(--art-night);          --panel: var(--art-night-2);
+ *   --panel-2: var(--art-night-3);   --line: var(--art-night-line);
+ *   --text: var(--art-cream);        --muted: var(--art-haze);
+ *   --accent: var(--art-teal);       --accent-ink: var(--art-cream);
+ *   --player: var(--art-plum);       --danger: var(--art-coral);
+ *   --good: var(--art-mint);
+ * or, for a daylight theme: --bg: var(--art-cream); --panel: var(--art-paper);
+ *   --line: var(--art-sand); --text: var(--art-ink); --muted: var(--art-slate).
+ * Coral is the one loud colour: keep it for the price drop, the SOLD stamp
+ * and the primary button, and let teal and plum carry everything else.
+ */
+:root {
+  --art-ink: #2b2440;
+  --art-ink-soft: #4a4263;
+  --art-slate: #77728d;
+  --art-cream: #fbf4ea;
+  --art-paper: #fffaf3;
+  --art-sand: #eadfce;
+  --art-teal: #1f8a84;
+  --art-mint: #8fd0c4;
+  --art-coral: #e8604c;
+  --art-rose: #f4b3a8;
+  --art-plum: #6b4a8a;
+  --art-lilac: #c9b8e0;
+  --art-sky: #5b9fd4;
+  --art-mist: #bcdcf0;
+  --art-leaf: #5c9e6a;
+  --art-brick: #b5523b;
+  --art-night: #1d1933;
+  --art-night-2: #272243;
+  --art-night-3: #322c54;
+  --art-night-line: #433c6b;
+  --art-haze: #a9a3c4;
+}
+
+.art { display: block; max-width: 100%; height: auto; }
+.art-scene { overflow: hidden; border-radius: 14px; }
+
+/* SVG groups transform around their own box, not the page corner. */
+.art-head, .art-eyes, .art-awning, .art-item-body, .art-pop, .art-stamp-in {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.art-head { transform-origin: 50% 100%; }
+.art-awning { transform-origin: 50% 0; }
+
+/* Idle: the head rides a slow breath; eyes blink now and then, each neighbour on their own beat. */
+.art-portrait .art-head { animation: art-bob 4.6s ease-in-out infinite; }
+.art-eyes { animation: art-blink 5.2s linear infinite; }
+.art-blink-1 { animation-duration: 6.1s; animation-delay: -1.7s; }
+.art-blink-2 { animation-duration: 4.7s; animation-delay: -3.1s; }
+.art-blink-3 { animation-duration: 6.8s; animation-delay: -0.6s; }
+.art-awning { animation: art-sway 5.5s ease-in-out infinite alternate; }
+.art-item-body { animation: art-float 5s ease-in-out infinite; }
+
+/* One-shot: add the class, remove it on animationend. */
+.art-pop { animation: art-pop 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.art-stamp-in { animation: art-stamp 0.46s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@keyframes art-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.1px); } /* px here are SVG units, so it scales with the picture */
+}
+@keyframes art-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.08); }
+}
+@keyframes art-sway {
+  from { transform: skewX(-2.2deg); }
+  to { transform: skewX(2.2deg); }
+}
+@keyframes art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.4px); }
+}
+@keyframes art-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes art-stamp {
+  0% { transform: scale(2.4) rotate(-9deg); opacity: 0; }
+  55% { transform: scale(0.94) rotate(1.5deg); opacity: 1; }
+  75% { transform: scale(1.04) rotate(-0.8deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art-head, .art-portrait .art-head, .art-eyes, .art-awning, .art-item-body, .art-pop, .art-stamp-in { animation: none; }
+}

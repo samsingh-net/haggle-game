@@ -1,0 +1,24 @@
+{
+  "name": "haggle",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0"
+  },
+  "version": "0.1.0",
+  "description": "A daily haggling game: five messages to talk an AI seller down.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "HAGGLE_DEV=1 node src/server.js",
+    "test": "node --test",
+    "eval": "node eval/run-eval.js",
+    "eval:live": "node eval/run-eval.js --seller claude",
+    "bench": "node bench/run.js",
+    "preview": "node bench/preview.js",
+    "build:demo": "node scripts/build-demo.js",
+    "schedule": "node scripts/schedule.js"
+  }
+}

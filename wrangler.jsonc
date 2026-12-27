@@ -1,0 +1,33 @@
+// Haggle as its own Worker at haggle.samsingh.net. It never touches the
+// "samsingh-net" Worker (the main site).
+{
+  "name": "haggle",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "haggle.samsingh.net", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "GAME_HOST", "class_name": "GameHost" },
+      { "name": "AI_BUDGET", "class_name": "AiBudget" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameHost", "AiBudget"] }],
+  "vars": {
+    // A hard $1 a day: the code refuses anything above 1 (budget-handler.js); lower it here to test.
+    "HAGGLE_DAILY_BUDGET_USD": "1",
+    "HAGGLE_VISITOR_CALLS_PER_DAY": "10",
+    "HAGGLE_NETWORK_CALLS_PER_DAY": "30",
+    "HAGGLE_MAX_TOKENS": "1024",
+    "HAGGLE_MODEL": "claude-opus-5-5",
+    "HAGGLE_PUBLIC_URL": "https://haggle.samsingh.net",
+    // The day that is Haggle #1 (YYYY-MM-DD, US Eastern). Set it to the go-live day before deploying;
+    // check with `npm run schedule -- --launch <day>`.
+    "HAGGLE_LAUNCH_DATE": "2026-12-23"
+  }
+  // Secret, set with `wrangler secret put ANTHROPIC_API_KEY`; never in this file.
+  // Without it the Worker runs the offline practice seller.
+}

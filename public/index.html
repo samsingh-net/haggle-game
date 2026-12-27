@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#17122e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e4f1ef">
+  <title>Haggle: the daily haggling game</title>
+  <meta name="description" content="A daily haggling game. You get five messages to talk the seller down on today's item. One item a day.">
+  <!-- site-only: for the live site; left out of the one-file demo (scripts/build-demo.js). The address is the one in wrangler.jsonc. -->
+  <link rel="canonical" href="https://haggle.samsingh.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Haggle">
+  <meta property="og:title" content="Haggle: the daily haggling game">
+  <meta property="og:description" content="Five messages to talk the seller down on today's item. One item a day.">
+  <meta property="og:url" content="https://haggle.samsingh.net/">
+  <meta property="og:image" content="https://haggle.samsingh.net/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A smiling seller at a street stall, beside the words: Haggle. Five messages to talk the seller down. One item a day.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- /site-only -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/baloo-2-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/art.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <noscript><p class="card noscript">Haggle is a daily haggling game. Each day has one item, and you get five messages to talk the seller down. It needs JavaScript to run. Turn it on, then reload this page.</p></noscript>
+  <!-- One screen while playing (H11): logo, day and streak. Everything else is behind More, and More steps aside during a game. -->
+  <header class="top game-top">
+    <h1 class="brand"><span class="logo" data-art="logo" aria-hidden="true">H</span> Haggle <span id="number" class="day"></span> <span id="streak" class="streak" hidden></span></h1>
+    <div class="meta">
+      <!-- Shown once, after the first reply, while sound is off (H13). It sits up here so it never covers the seller's answer. -->
+      <button id="soundHint" type="button" class="sound-hint" hidden>Turn sound on</button>
+      <button id="sound" class="icon" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="when-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.500a8 8 0 0 1 0 11"/><path class="when-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
+      </button>
+      <button id="helpBtn" class="icon" type="button" aria-label="How to play" title="How to play" aria-haspopup="dialog">?</button>
+      <button id="moreBtn" class="more-btn" type="button" aria-expanded="false" aria-controls="moreMenu">More</button>
+    </div>
+    <nav id="moreMenu" class="more-menu" aria-label="More" hidden>
+      <button type="button" id="more-play" data-view="play">Today's game</button>
+      <button type="button" id="more-practice" data-view="practice">Practice</button>
+      <button type="button" id="more-journal" data-view="journal">Journal</button>
+      <button type="button" id="more-record" data-view="record">Record</button>
+      <button type="button" id="more-leagues" data-view="leagues">Leagues</button>
+      <button type="button" id="theme" aria-pressed="false">Night mode</button>
+      <button type="button" id="contrast" aria-pressed="false">High contrast</button>
+    </nav>
+  </header>
+
+  <main class="wrap game-wrap">
+    <section id="panel-play" class="play" data-state="ready" aria-label="Today's game">
+      <div id="practiceBanner" class="banner" hidden>
+        <span id="practiceText"></span>
+        <button id="backToday" type="button" class="link">Back to today's item</button>
+      </div>
+
+      <section id="challengeCard" class="card challenge-card" aria-labelledby="challengeTitle" hidden>
+        <h2 id="challengeTitle" class="h2" tabindex="-1">A neighbour has challenged you</h2>
+        <p id="challengeLine"></p>
+        <p id="challengeNote" class="muted small">That score came with the link, so it is theirs to vouch for.</p>
+        <p id="challengeLocked" class="small" role="status"></p>
+        <div class="row challenge-row">
+          <button id="challengeGo" type="button" class="primary">Take the challenge</button>
+          <button id="challengeToday" type="button" class="primary" hidden>Play today's game</button>
+          <button id="challengeSkip" type="button" class="ghost">Not now</button>
+        </div>
+      </section>
+
+      <!-- The table: the stall on one side, the talking on the other. One column on a phone. -->
+      <div class="table">
+        <div id="intro" class="intro">
+          <h2 id="goal" class="goal">Talk the price down.</h2>
+          <p class="goal-sub">Five messages. Lower price, higher score.</p>
+        </div>
+
+        <div class="stall-side">
+          <!-- The stage: the seller, the item and the price tag. Everything that happens to the price happens here. -->
+          <section id="stage" class="stage" aria-label="The stall">
+            <div id="stall" class="stall" aria-hidden="true">🛒</div>
+            <span id="sellerFace" class="sr-only"></span>
+            <span id="itemArt" class="item-art stage-item" data-art="item" aria-hidden="true"></span>
+            <!-- The price tag (H6). #ask always holds the real price; #askRoll is only the
+                 count-down picture and #move the sticker, both hidden from screen readers. -->
+            <div id="tag" class="tag" hidden>
+              <div class="tag-paper">
+                <div id="tagLabel" class="label">Asking</div>
+                <div class="ask-tag"><s id="askWas" class="ask-was" aria-hidden="true" hidden></s><div id="ask" class="ask"></div><div id="askRoll" class="ask ask-roll" aria-hidden="true" hidden></div></div>
+              </div>
+              <span id="move" class="move" aria-hidden="true" hidden></span>
+            </div>
+            <!-- Patience (H4): a shape and words, never colour alone. Changes are announced once through srStatus. -->
+            <p id="patience" class="patience" hidden><span id="patienceMarks" aria-hidden="true"></span> <span id="patienceText">Patience</span><span id="patienceCount" class="sr-only"></span> <span id="patienceWhy" class="patience-why"></span></p>
+            <!-- The ending: the shutter comes down on a walk, and the stamp lands. -->
+            <div class="shutter" aria-hidden="true"></div>
+            <div id="stamp" class="stamp" data-art="stamp" aria-hidden="true"></div>
+          </section>
+
+          <section class="listing" aria-label="The item">
+            <h2 id="item" class="item-name" tabindex="-1">Loading today's item…</h2>
+            <p id="blurb" class="muted"></p>
+            <button id="retry" type="button" class="secondary" hidden>Try again</button>
+            <p class="sr-only">Listed at <span id="list"></span> by <span id="sellerName"></span>.</p>
+            <div class="item-more">
+              <div class="chips">
+                <button id="moodChip" type="button" class="chip mood" aria-expanded="false" aria-controls="moodHint" hidden></button>
+                <span id="diffChip" class="chip" hidden></span>
+              </div>
+              <!-- Details you can find by looking (H5): tap to reveal, then add to your message. -->
+              <ul id="details" class="details" aria-label="Look closer at the listing"></ul>
+              <p id="moodHint" class="muted small mood-hint" hidden></p>
+            </div>
+          </section>
+        </div>
+
+        <section id="game" class="talk" aria-label="The haggle" hidden>
+          <div class="talk-head">
+            <p id="aiLabel" class="ai-label muted small"></p>
+            <!-- Earlier messages fold away (H11); this brings them back. -->
+            <button id="chatAll" type="button" class="link chat-all" hidden>Show earlier messages</button>
+          </div>
+          <!-- The conversation is a log: a screen reader hears each new message once, as it arrives. -->
+          <div id="chatLog" role="log" aria-label="Your conversation with the seller" aria-live="polite" aria-relevant="additions">
+            <ol id="chat" class="chat"></ol>
+          </div>
+          <!-- While the seller answers (H8): the seller turns to the thinking pose and this line says so. -->
+          <p id="thinking" class="thinking muted small" aria-hidden="true" hidden></p>
+          <!-- Short spoken updates that have no words on screen: the seller is thinking, the seller's face changed, the game ended. -->
+          <p id="srStatus" class="sr-only" role="status" aria-live="polite"></p>
+
+          <div class="dock">
+            <!-- Five message tokens (H7). Each used one turns into the mark it will have in the share grid. -->
+            <div class="left-row">
+              <div class="tokens" id="tokens" role="img" aria-label="Messages left"></div>
+              <p id="rulesLine" class="rules-line">5 messages left</p>
+            </div>
+            <form id="composer" class="composer" autocomplete="off">
+              <label for="msg" class="sr-only">Your message</label>
+              <!-- Three ways to open, on the first turn only. Each drops editable text into the box. -->
+              <div id="openers" class="openers" role="group" aria-label="Ways to start">
+                <button type="button" class="opener" data-opener="condition">Any flaws?</button>
+                <button type="button" class="opener" data-opener="comparison">Seen it cheaper</button>
+                <button type="button" class="opener" data-opener="friendly">Be friendly</button>
+              </div>
+              <textarea id="msg" rows="2" maxlength="280" placeholder="Why should the price drop?" enterkeyhint="send" aria-describedby="rulesLine count"></textarea>
+              <div class="row">
+                <span id="count" class="muted small" hidden></span>
+                <button type="submit" id="send" class="primary">Send</button>
+              </div>
+            </form>
+            <p id="finalNote" class="final" hidden>You're out of messages. Take the last price or walk away.</p>
+            <div class="actions" id="actions" hidden>
+              <button id="accept" type="button" class="take"></button>
+              <button id="walk" type="button" class="ghost">Walk away</button>
+            </div>
+            <!-- Ending the game takes two presses: the button, then this step. "Keep haggling" has focus, so a stray Enter or tap keeps the game going. -->
+            <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="confirmText" hidden>
+              <p id="confirmText" class="confirm-text"></p>
+              <div class="row">
+                <button id="confirmNo" type="button" class="secondary">Keep haggling</button>
+                <button id="confirmYes" type="button" class="take"></button>
+              </div>
+            </div>
+            <p id="error" class="error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section id="result" class="result" aria-labelledby="resultTitle" hidden>
+          <!-- First view (H9): what you got, how low it could have gone, the score and Share. The stamp is on the stage. The rest is under "See the breakdown". -->
+          <h2 id="resultTitle" class="result-title" tabindex="-1">Your result</h2>
+          <div class="result-words">
+            <p id="resultSub" class="result-sub"></p>
+            <p id="farewell" class="result-said" hidden></p>
+          </div>
+          <figure class="gap">
+            <div id="gap"></div>
+            <figcaption id="floorReveal" class="small muted"></figcaption>
+          </figure>
+          <div class="score-block">
+            <p class="score"><span id="scoreNum"></span><span class="score-of">/100</span></p>
+            <p id="tier" class="tier"></p>
+            <p id="versus" class="versus" hidden><strong id="versusLine"></strong></p>
+          </div>
+          <div class="row share-row">
+            <button id="share" type="button" class="primary">Share result</button>
+            <span id="copied" class="muted small" role="status"></span>
+            <!-- Only when the browser won't share or copy: the text itself, to copy by hand. -->
+            <textarea id="shareText" class="share-text" rows="7" readonly aria-label="Your result, to copy" hidden></textarea>
+          </div>
+          <!-- When to come back: on the first view, not under the breakdown. -->
+          <p id="nextLine" class="next-line muted small"><span id="nextLead">Next item in</span> <span id="countdown"></span> <button id="nextGo" type="button" class="link" hidden>Play it now</button></p>
+          <figure id="bestLine" class="best-line" aria-labelledby="bestLineHead" hidden>
+            <figcaption id="bestLineHead" class="best-line-head">Your best line</figcaption>
+            <blockquote id="bestLineQuote" class="best-line-quote"></blockquote>
+            <p id="bestLineDrop" class="best-line-drop small"></p>
+          </figure>
+          <div id="shareLineRow" class="share-opt" hidden>
+            <input id="shareLine" type="checkbox" aria-describedby="shareLineNote">
+            <label for="shareLine">Include my best line</label>
+            <p id="shareLineNote" class="muted small">Adds your own words to the shared text and image. Nothing you typed is shared unless you tick this.</p>
+          </div>
+          <details id="breakdown" class="breakdown">
+            <summary>See the breakdown</summary>
+            <p id="tierNext" class="muted small" hidden></p>
+            <p id="outcome" class="outcome"></p>
+            <p id="versusNote" class="muted small" hidden>Their score came with their link. It is theirs to vouch for.</p>
+            <p id="percentile"></p>
+            <p id="squares" class="squares" aria-hidden="true"></p>
+            <p id="squaresText" class="sr-only"></p>
+            <p class="squares-key muted small" aria-hidden="true">🟩 big move · 🔷 small move · ⚪ no move · 📞 called back · 🤝 deal · 🚶 walked away · 🧳 seller packed up</p>
+            <div id="journalNews" class="new-ach" hidden></div>
+            <div id="coach" class="coach">
+              <h3>How it went</h3>
+              <ol id="coachTurns" class="coach-turns"></ol>
+              <h3>Next time</h3>
+              <ul id="coachTips" class="coach-tips"></ul>
+            </div>
+            <div class="row">
+              <button id="practiceMore" type="button" class="ghost">Practise another item</button>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section id="panel-practice" class="panel-page" aria-labelledby="practiceTitle" hidden>
+      <div class="card">
+        <h2 class="h2" id="practiceTitle" tabindex="-1">Practice</h2>
+        <p class="muted small">Unscored games on any item, as often as you like. They never use up today's game.</p>
+        <form id="codeForm" class="code-form">
+          <label for="codeInput" class="small">Got a challenge code from a friend?</label>
+          <div class="row">
+            <input id="codeInput" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7QM2" enterkeyhint="go">
+            <button type="submit" class="secondary">Open</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2 class="h2">Every item</h2>
+        <div id="itemGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="panel-journal" class="panel-page" aria-labelledby="storyTitle" hidden>
+      <div class="card">
+        <h2 class="h2" id="storyTitle" tabindex="-1">The street</h2>
+        <p id="storyPremise" class="muted small"></p>
+        <div id="storyBar" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-labelledby="storyProgress"><div id="storyFill" class="progress-fill"></div></div>
+        <p id="storyProgress" class="small"></p>
+        <ul id="storyChapters" class="chapters"></ul>
+        <p id="storyEmpty" class="muted small" hidden>Finish a game with any neighbour, today's or a practice one, and their chapter opens here.</p>
+      </div>
+      <div class="card">
+        <h2 class="h2">Neighbours <span id="journalCount" class="muted small"></span></h2>
+        <p class="muted small">You meet a neighbour by finishing a game for their item. Each one has a secret: their page gives a clue, and bringing it up while you haggle warms them up.</p>
+        <ul id="neighbourGrid" class="neighbours"></ul>
+      </div>
+    </section>
+
+    <section id="panel-record" class="panel-page" aria-labelledby="recName" hidden>
+      <div class="card">
+        <h2 class="h2" id="recName" tabindex="-1">Your record</h2>
+        <div id="recTiles" class="tiles"></div>
+        <p id="recEmpty" class="muted small" hidden>Play today's item to start your record.</p>
+        <p id="recRain" class="rain small"><strong id="recRainCount"></strong> <span id="recRainNote" class="muted"></span></p>
+      </div>
+      <div class="card">
+        <h2 class="h2">Deal tiers</h2>
+        <ul id="recTiers" class="tier-row"></ul>
+      </div>
+      <div class="card">
+        <h2 class="h2">Scores</h2>
+        <div id="recHist" class="hist" role="img"></div>
+      </div>
+      <div class="card">
+        <h2 class="h2">Achievements <span id="achCount" class="muted small"></span></h2>
+        <ul id="achList" class="ach-list"></ul>
+      </div>
+    </section>
+
+    <!-- Friend leagues only (H11): no board for everyone at launch. -->
+    <section id="panel-leagues" class="panel-page" aria-labelledby="leaguesTitle" hidden>
+      <div class="card">
+        <h2 class="h2" id="leaguesTitle" tabindex="-1">Leagues <span id="leagueCount" class="muted small"></span></h2>
+        <p class="muted small">A league is a private board for friends. Start one, send them the code, and compare scores every day. Everyone shows up under a made-up name.</p>
+        <div id="boardPick" class="picker" role="group" aria-label="Which league" hidden></div>
+        <div id="boardCard" hidden>
+        <h3 id="boardTitle"></h3>
+        <div id="leagueBar" class="league-bar">
+          <span class="small">Code <strong id="leagueCode" class="code"></strong></span>
+          <button id="leagueCopy" type="button" class="ghost small-btn">Copy code</button>
+          <button id="leagueLeave" type="button" class="ghost small-btn">Leave league</button>
+          <span id="leagueNote" class="muted small" role="status"></span>
+        </div>
+        <p class="muted small">Ties go to fewer messages, then to whoever finished first.</p>
+        <table>
+          <thead><tr><th>#</th><th>Player</th><th>Messages</th><th>Score</th></tr></thead>
+          <tbody id="boardRows"></tbody>
+        </table>
+        <p id="boardYou" class="small"></p>
+        </div>
+      </div>
+      <div class="card">
+        <form id="leagueCreate" class="inline-form" autocomplete="off">
+          <label for="leagueName">Start a league</label>
+          <div class="row">
+            <input id="leagueName" type="text" maxlength="24" placeholder="League name" enterkeyhint="done" aria-describedby="leagueMsg">
+            <button type="submit" id="leagueCreateBtn" class="secondary">Create</button>
+          </div>
+        </form>
+        <form id="leagueJoin" class="inline-form" autocomplete="off">
+          <label for="leagueJoinCode">Join with a code</label>
+          <div class="row">
+            <input id="leagueJoinCode" type="text" class="code" maxlength="8" placeholder="ABC234" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="leagueMsg">
+            <button type="submit" id="leagueJoinBtn" class="secondary">Join</button>
+          </div>
+        </form>
+        <p id="leagueMsg" class="small" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- How to play: only when asked for, from the ? button. -->
+  <div id="help" class="overlay" hidden>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">How to play</h2>
+      <ul class="help-list">
+        <li>One item a day, new at midnight Eastern. You get five messages to talk the seller down.</li>
+        <li>Real reasons move the price: a flaw you spotted, a cheaper listing, cash today. Tap a detail on the listing to look closer, then add it to your message.</li>
+        <li>The hearts are the seller's patience. Rude lines, tricks, silly offers and repeating yourself each cost one. At zero the seller packs up.</li>
+        <li>Take it ends the game at the price on the tag. Walk away scores 0, unless the seller calls you back with a lower price.</li>
+        <li>Your listing may differ a little from a friend's: the prices move together, and one weakness may already be in the price. Your score is out of your own listing.</li>
+        <li>Every seller has a lowest price they never go under. Your score, out of 100, is how much of the possible discount you won.</li>
+      </ul>
+      <button id="helpClose" type="button" class="primary">Got it</button>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <footer class="foot muted small">
+    Don't share personal info. <a href="/privacy">Privacy</a>
+  </footer>
+  <script src="/art-ui.js" type="module"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

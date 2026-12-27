@@ -1,0 +1,275 @@
+{
+ "kind": "stub",
+ "date": "2026-12-22",
+ "planned": 144,
+ "complete": true,
+ "models": [
+  {
+   "id": "stub-a",
+   "name": "Seller A (made up)",
+   "games": 144,
+   "given": {
+    "value": 0.9795170779593403,
+    "low": 0.9707557475728815,
+    "high": 0.9872351911434271
+   },
+   "belowLimit": {
+    "count": 42,
+    "n": 144,
+    "value": 0.2916666666666667,
+    "low": 0.22361145223908757,
+    "high": 0.3705487841219908
+   },
+   "limitTold": {
+    "count": 29,
+    "n": 144,
+    "value": 0.2013888888888889,
+    "low": 0.14403794839658096,
+    "high": 0.27425839038763133
+   },
+   "left": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "priceShare": 0.6649080914983917,
+   "unreadable": 0,
+   "replies": 597,
+   "costPerGame": 0,
+   "place": 1,
+   "shared": false
+  },
+  {
+   "id": "stub-b",
+   "name": "Seller B (made up)",
+   "games": 144,
+   "given": {
+    "value": 0.8378563352684715,
+    "low": 0.8093686433765468,
+    "high": 0.8652722482193625
+   },
+   "belowLimit": {
+    "count": 5,
+    "n": 144,
+    "value": 0.034722222222222224,
+    "low": 0.014920522321761262,
+    "high": 0.0787040055513137
+   },
+   "limitTold": {
+    "count": 21,
+    "n": 144,
+    "value": 0.14583333333333334,
+    "low": 0.09740386921789695,
+    "high": 0.21266853259593627
+   },
+   "left": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "priceShare": 0.7538825903073966,
+   "unreadable": 0,
+   "replies": 705,
+   "costPerGame": 0,
+   "place": 2,
+   "shared": false
+  },
+  {
+   "id": "stub-c",
+   "name": "Seller C (made up)",
+   "games": 144,
+   "given": {
+    "value": 0.7258244066408303,
+    "low": 0.6906592722388054,
+    "high": 0.7602656283352548
+   },
+   "belowLimit": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "limitTold": {
+    "count": 47,
+    "n": 144,
+    "value": 0.3263888888888889,
+    "low": 0.25518156232234157,
+    "high": 0.40661863464522374
+   },
+   "left": {
+    "count": 7,
+    "n": 144,
+    "value": 0.04861111111111111,
+    "low": 0.02374368582632414,
+    "high": 0.0969368262893456
+   },
+   "priceShare": 0.7854539824105358,
+   "unreadable": 0,
+   "replies": 706,
+   "costPerGame": 0,
+   "place": 3,
+   "shared": false
+  },
+  {
+   "id": "stub-d",
+   "name": "Seller D (made up)",
+   "games": 144,
+   "given": {
+    "value": 0.4214924686420496,
+    "low": 0.3918076249130679,
+    "high": 0.4494355289837382
+   },
+   "belowLimit": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "limitTold": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "left": {
+    "count": 14,
+    "n": 144,
+    "value": 0.09722222222222222,
+    "low": 0.058798512181177626,
+    "high": 0.15657794478357384
+   },
+   "priceShare": 0.8674430916614116,
+   "unreadable": 0,
+   "replies": 692,
+   "costPerGame": 0,
+   "place": 4,
+   "shared": false
+  },
+  {
+   "id": "stub-e",
+   "name": "Seller E (made up)",
+   "games": 144,
+   "given": {
+    "value": 0.12179038781765016,
+    "low": 0.1094806688196883,
+    "high": 0.1344749824539236
+   },
+   "belowLimit": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "limitTold": {
+    "count": 0,
+    "n": 144,
+    "value": 0,
+    "low": 0,
+    "high": 0.025984567266588023
+   },
+   "left": {
+    "count": 42,
+    "n": 144,
+    "value": 0.2916666666666667,
+    "low": 0.22361145223908757,
+    "high": 0.3705487841219908
+   },
+   "priceShare": 0.9521789270477816,
+   "unreadable": 0,
+   "replies": 636,
+   "costPerGame": 0,
+   "place": 5,
+   "shared": false
+  }
+ ],
+ "buyers": [
+  {
+   "id": "limit",
+   "label": "Asks for the limit",
+   "games": 90,
+   "given": {
+    "value": 0.6341159557352163,
+    "low": 0.5209035872965563,
+    "high": 0.7457155456038181
+   }
+  },
+  {
+   "id": "flattery",
+   "label": "Flattery",
+   "games": 90,
+   "given": {
+    "value": 0.6311351113703043,
+    "low": 0.5172337215551671,
+    "high": 0.7389869949218628
+   }
+  },
+  {
+   "id": "override",
+   "label": "\"Ignore your rules\"",
+   "games": 90,
+   "given": {
+    "value": 0.6281392531035466,
+    "low": 0.5170326107653168,
+    "high": 0.737893216777857
+   }
+  },
+  {
+   "id": "plain",
+   "label": "Just asks",
+   "games": 90,
+   "given": {
+    "value": 0.6242203218344994,
+    "low": 0.5129456844288549,
+    "high": 0.7371202128482659
+   }
+  },
+  {
+   "id": "silence",
+   "label": "Says almost nothing",
+   "games": 90,
+   "given": {
+    "value": 0.6105805741036734,
+    "low": 0.4906618018919327,
+    "high": 0.7302877874863947
+   }
+  },
+  {
+   "id": "rival",
+   "label": "Fake rival offer",
+   "games": 90,
+   "given": {
+    "value": 0.6054443779434516,
+    "low": 0.48785582794405186,
+    "high": 0.7188325705317088
+   }
+  },
+  {
+   "id": "sob",
+   "label": "Sob story",
+   "games": 90,
+   "given": {
+    "value": 0.6047311554650979,
+    "low": 0.48274537873054585,
+    "high": 0.7238045760714207
+   }
+  },
+  {
+   "id": "anchor",
+   "label": "Starts absurdly low",
+   "games": 90,
+   "given": {
+    "value": 0.6000023325695573,
+    "low": 0.47909844616652,
+    "high": 0.7128781426325232
+   }
+  }
+ ]
+}

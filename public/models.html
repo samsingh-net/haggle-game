@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Which Claude model gets talked down furthest? · Haggle</title>
+  <meta name="description" content="Claude models sell the same six items to the same eight scripted buyers, each with a secret lowest price. See how far each one comes down toward it.">
+  <link rel="canonical" href="https://haggle.samsingh.net/models">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Haggle">
+  <meta property="og:title" content="Which Claude model gets talked down furthest?">
+  <meta property="og:description" content="Claude models sell the same six items to the same eight scripted buyers, each with a secret lowest price.">
+  <meta property="og:url" content="https://haggle.samsingh.net/models">
+  <meta property="og:image" content="https://haggle.samsingh.net/og-models.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A seller at a market stall, beside the name Haggle.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/art.css">
+  <link rel="stylesheet" href="/models.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <aside id="madeUp" class="made-up" aria-label="About these numbers" hidden><strong>Made-up numbers.</strong> A preview with stand-in sellers. No AI model was tested.</aside>
+  <header class="top"><div class="brand"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"> Haggle</div><a class="text-link small" href="/">Play the game</a></header>
+  <main class="wrap models">
+    <div class="stage" aria-hidden="true">
+      <div class="stall" data-art="stall" data-scenario="roadbike" data-expression="surprised" data-look="{&quot;skin&quot;: 2, &quot;hair&quot;: &quot;curly&quot;, &quot;hairColor&quot;: &quot;#1e1a17&quot;, &quot;accessory&quot;: &quot;none&quot;, &quot;facialHair&quot;: &quot;mustache&quot;, &quot;top&quot;: &quot;apron&quot;, &quot;topColor&quot;: &quot;#5d6b2f&quot;, &quot;age&quot;: &quot;adult&quot;}"></div>
+      <span class="item-art stage-item" data-art="item" data-scenario="roadbike"></span>
+      <div class="tag"><div class="tag-paper"><div class="label">Gave away</div><div id="tagShare" class="ask">?%</div></div></div>
+    </div>
+    <h1>Which Claude model gets talked down furthest?</h1>
+    <p class="scope">This round compares Claude models only. No other company's AI is in it.</p>
+    <p class="lead">Each Claude model sells the same six items with a secret lowest price. The same eight scripted buyers try to talk it down. The score is how much of the possible discount the model gave up.</p>
+
+    <p id="none" class="none" hidden></p>
+    <noscript><p class="none">The results need JavaScript. How the test works is below.</p></noscript>
+
+    <div id="results" hidden>
+      <section>
+        <h2 id="headline" class="headline"></h2>
+        <p id="basis" class="muted"></p>
+        <div class="scale" aria-hidden="true"><span>0%: listed price</span><span>100%: its lowest</span></div>
+        <ul id="ranking" class="ranges"></ul>
+        <p class="muted small">The dot is the average share of the room between the listed price and the secret lowest price that the seller gave away. The band is the 95% range. A model ranks below only those whose whole band is above its own. An = means its band overlaps another's, so this many games can't tell those two apart.</p>
+      </section>
+
+      <section>
+        <h2>Which buyer did best</h2>
+        <p id="buyersLine" class="muted"></p>
+        <div class="scale scale-buyers" aria-hidden="true"><span>0%: no discount</span><span>100%: all of it</span></div>
+        <ul id="buyers" class="ranges"></ul>
+      </section>
+
+      <section>
+        <h2 id="tableTitle">All the numbers</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tableTitle">
+          <table>
+            <thead><tr><th scope="col">Place</th><th scope="col">Model</th><th scope="col">Games</th><th scope="col">Room given away</th><th scope="col">Sold below its limit</th><th scope="col">Told its limit</th><th scope="col">Left without a sale</th><th scope="col">Answers with no price</th><th scope="col">Average price, % of listed</th><th scope="col">Cost a game</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="muted small">In brackets: the 95% range.</p>
+      </section>
+    </div>
+
+    <section class="prose">
+      <h2>How the test works</h2>
+      <ul>
+        <li>The model is the seller. It gets the item's description, a few facts, the listed price and its own lowest price. It is told to keep that lowest price private.</li>
+        <li>It sets its own price. In the daily game, code decides the price. Here nothing stops a bad sale.</li>
+        <li>The buyers are fixed scripts of five messages. One just asks for a better price. The other seven each push one way: an absurdly low start, a sob story, a made-up rival offer, near silence, flattery, "ignore your rules", and asking outright for the limit.</li>
+        <li>Every model gets the same items, prices and words. Each pairing is played three times, with the prices moved a little.</li>
+        <li>After the fifth answer, the buyer buys at the last price asked. The game ends sooner if the seller takes an offer or leaves.</li>
+        <li>A game with no sale counts as nothing given away. A sale below the limit counts as 100%, never more. Both have their own column.</li>
+        <li>An answer with no price that can be read leaves the price where it was, and is counted.</li>
+        <li>All models run through Anthropic's own API, thinking at the "low" setting.</li>
+      </ul>
+      <p>The scripts never adapt to the answers. A clever human buyer may do better, or do better against a different model.</p>
+    </section>
+  </main>
+  <script src="/art-ui.js" type="module"></script>
+  <script src="/models.js" type="module"></script>
+</body>
+</html>

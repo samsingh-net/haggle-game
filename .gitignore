@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+*.tmp
+__pycache__/
+.wrangler/
+.dev.vars*
+# Every word of a run: large, and a real one can be paid for only once, so keep a copy elsewhere.
+bench/results/*.jsonl

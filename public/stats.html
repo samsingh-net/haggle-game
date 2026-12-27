@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Haggle stats</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><img class="logo" src="/favicon.svg" alt="" width="32" height="32"> Haggle stats</div><a class="text-link small" href="/">Play</a></header>
+  <main class="wrap">
+    <div class="tiles" id="tiles"></div>
+    <div class="card">
+      <h2 class="h2">By day</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Plays by day">
+      <table>
+        <thead><tr><th>Day</th><th>Item</th><th>Plays</th><th>Finished</th><th>Deals</th><th>Avg score</th><th>Scores, low to high</th><th>Shared</th><th>Tricks</th><th>AI cost a game</th></tr></thead>
+        <tbody id="days"></tbody>
+      </table>
+      </div>
+    </div>
+    <p class="muted small">Players are anonymous visitors (a random cookie). Day 1 and day 7 return rates count only players whose return day has already happened. Finished is the share of the day's games that were finished, and Shared is the share of finished games that were shared. Scores, low to high, are the lowest, lower quarter, middle, upper quarter and highest score of the day's finished games. Tricks are messages the code tagged as an attempt to break the seller's rules. AI cost is worked out from each reply's token counts and the price table in the code, for each game started. It is not a bill, and a call that timed out is not counted.</p>
+  </main>
+  <script src="/stats.js" type="module"></script>
+</body>
+</html>
