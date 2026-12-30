@@ -5,6 +5,7 @@
     "@anthropic-ai/sdk": "1.21.0"
   },
   "version": "0.1.0",
+  "license": "MIT",
   "description": "A daily haggling game: five messages to talk an AI seller down.",
   "type": "module",
   "engines": {

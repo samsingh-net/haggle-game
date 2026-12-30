@@ -4,6 +4,8 @@
 
 **[Play today's game](https://haggle.samsingh.net)**
 
+[![tests](https://github.com/samsingh-net/haggle-game/actions/workflows/tests.yml/badge.svg)](https://github.com/samsingh-net/haggle-game/actions/workflows/tests.yml)
+
 <img src="docs/screenshot.png" alt="A game in progress: a DJ at a market stall with a $2,450 price tag, the chat beside it, and buttons to take the price or walk away" width="760">
 
 One item is for sale each day. You get five messages to talk the seller down, then you take the deal or walk away. Your score is how much of the possible discount you won.
@@ -30,7 +32,7 @@ The guard lives in [`src/engine.js`](src/engine.js) and [`src/prices.js`](src/pr
 | Automated tests | 399, including a 3,000-game run against a hostile seller |
 | Does skill pay? Average score by play style | sharp 77, polite 40, "hmm" 0 |
 
-These runs are simulated and use no AI model (December 27, 2026). The guard proves nothing sells below the floor. It does not prove a trick never earns a single allowed step.
+These runs are simulated and use no AI model (December 27, 2026). No real AI model has played the seller yet, so they test the code, not any AI. The guard proves nothing sells below the floor. It does not prove a trick never earns a single allowed step.
 
 ## What it costs to run
 
@@ -70,4 +72,8 @@ To use Claude as the seller, set `ANTHROPIC_API_KEY` and start it with `HAGGLE_S
 
 One dependency: `@anthropic-ai/sdk`, pinned.
 
-Built by [Sam Singh](https://samsingh.net) with Claude.
+## How it was made
+
+Made by [Sam Singh](https://samsingh.net), with most of the code written by AI (Claude) under my direction.
+
+[MIT license](LICENSE). The Baloo 2 font keeps [its own license](public/fonts/LICENSE-baloo-2.txt).
