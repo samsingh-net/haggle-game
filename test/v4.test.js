@@ -541,8 +541,8 @@ test('the page: a named, polite chat log, spoken updates in one place, and a hig
   assert.doesNotMatch(page, /\sstyle="/, 'no inline styles');
   assert.doesNotMatch(page, /<script(?![^>]*\ssrc=)[^>]*>/, 'no inline scripts');
   assert.doesNotMatch(page, /\son[a-z]+="/, 'no inline handlers');
-  // The canonical link names this site's own address; it is not a fetch.
-  assert.doesNotMatch(page.replace(/<link rel="canonical"[^>]*>/, ''), /(src|href)="https?:/, 'nothing fetched from anywhere else');
+  // The canonical link names this site's own address, and the "By Sam Singh" link is only followed on a click; neither is a fetch.
+  assert.doesNotMatch(page.replace(/<link rel="canonical"[^>]*>/, '').replace('<a class="made-by" href="https://samsingh.net/">', ''), /(src|href)="https?:/, 'nothing fetched from anywhere else');
 
   const css = fs.readFileSync('public/styles.css', 'utf8');
   assert.match(css, /:root\[data-contrast="high"\] \{[^}]*--bg: #000000;[^}]*--text: #ffffff;/);
