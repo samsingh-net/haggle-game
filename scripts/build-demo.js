@@ -246,7 +246,7 @@ html = html
   .replace('<link rel="stylesheet" href="/styles.css">', () => `<style>\n${read('public/art.css')}\n${read('public/styles.css').replace('url("/fonts/baloo-2-800.woff2")', `url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'public', 'fonts', 'baloo-2-800.woff2')).toString('base64')}")`)}\n${DEMO_CSS}</style>`)
   .replace('<script src="/art-ui.js" type="module"></script>\n', '')
   .replace('<main class="wrap game-wrap">', `<main class="wrap game-wrap">${DEMO_BAR}`)
-  .replace('<footer class="foot muted small">\n    Don\'t share personal info.', '<footer class="foot muted small">\n    Demo build. The full game serves one item a day from a server, which keeps the seller\'s lowest price private. Don\'t share personal info.')
+  .replace('<footer class="foot muted small">\n    No personal info.', '<footer class="foot muted small">\n    Demo build. The full game serves one item a day from a server, which keeps the seller\'s lowest price private. No personal info.')
   .replace('<script src="/app.js" type="module"></script>', () => `<script>\nwindow.HAGGLE_CONFIG = { leagues: false, site: '' };\n${engine}\n${art}\n${app}\n${demo}\n</script>`);
 
 for (const must of ['demoReset', 'const Haggle', 'function artPortrait', 'function artUiFill', '--art-ink', 'boot().then', '<style>', 'HAGGLE_CONFIG', 'handleApi', 'createMemoryStore']) {
